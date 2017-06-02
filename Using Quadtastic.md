@@ -25,9 +25,80 @@
    spritesheet whenever it changes on disk, and to re-export the quads whenever
    you change them
 
-## Tools
+---
 
-### ![](http://i.imgur.com/bzg7yki.png) Select and manipulate existing quads
+![](http://imgur.com/VzhjLoG.png)
+
+### Quad editor
+
+The quad editor shows your sprite sheet and the defined quads.
+
+ - **Move** the view vertically with your scroll wheel, and use <kbd>shift</kbd> and
+   your scroll wheel to move the view horizontally.
+   Two-dimensional scroll wheels, like the trackpad on your laptop, can also be
+   used to move around in the editor. Alternatively, you can press and hold the
+   middle mouse button to move around in the quad editor.
+
+ - **Zoom** in and out with your scroll wheel while holding <kbd>ctrl</kbd>.
+
+ - Quads are outlined with a white line.
+
+ - Hovering over a quad with your mouse pointer will highlight it in the quad
+   list. It will also show the name of the quad next to your mouse pointer.
+
+### Quad list
+
+The quad list shows the details of the defined sprites. Clicking on a quad will
+focus the quad editor on this quad. Hovering over a quad will highlight its
+outline in the quad editor.
+
+ - Grouped quads are shown hierarchically. Groups can be collapsed and expanded
+   by clicking the arrow next to the group name.
+ - **Select** a quad by clicking on it.
+ - **Select** a range of quads or groups by clicking on a quad while holding
+   <kbd>shift</kbd>. This will select all quads between the clicked element and
+   the previously selected element.
+ - **Toggle** the selection of a quad by clicking on it while holding <kbd>ctrl</kbd>.
+
+### Actions
+
+#### ![](http://i.imgur.com/zUvh4j5.png) Rename
+Rename the selected quad or group.
+
+If the selected element is part of a group, you will see the group's name
+prefixed to the element's name, separated by a dot.
+
+For example, if the quad "chair" is part of the group "furniture", then you will
+see "furniture.chair" in the rename dialog. When you change "furniture.chair"
+to "chair" in the rename dialog, the quad "chair" will be removed from the
+"furniture" group and placed at the top level of the quad hierarchy.
+When you change "furniture.chair" to "dining_set.chair", then the "chair"
+quad will be moved to the group "dinign_set". This group will be created if it
+does not exist yet.
+
+Numbers will be converted to numeric indices.
+
+#### ![](http://i.imgur.com/OwKOU7V.png) Delete
+Deletes the selected quad(s) or group(s). When deleting a group, all the quads
+and groups inside that group will also be deleted.
+
+#### ![](http://i.imgur.com/ps4Ju3Y.png) Sort
+Sorts all of the selected quads that have a numeric index.
+Those quads are sorted by their y-coordinate first and then by their x-coordinate,
+so that the quad furthest to the top left will have the smallest index, and the
+quad furthest to the top right will have the highest index.
+
+#### ![](http://i.imgur.com/2jDU2WT.png) Group
+Creates a new group and moves all selected quads and groups into that group.
+
+#### ![](http://i.imgur.com/Gf88UyJ.png) Ungroup
+Breaks up the selected group and moves all the elements in this group to the
+next higher layer in the hierarchy. The (then) empty group is removed
+afterwards.
+
+### Tools
+
+#### ![](http://i.imgur.com/bzg7yki.png) Select and manipulate existing quads
 
  - Click on a quad with the left mouse button to select it. When you hover over
    a quad, it will be displayed with a rotating dashed outline to indicate that
@@ -54,7 +125,7 @@
 
  - Hovering over an existing quad will show its name next to your mouse pointer.
 
-### ![](http://i.imgur.com/5q2z1Sv.png) Create new quads
+#### ![](http://i.imgur.com/5q2z1Sv.png) Create new quads
 
  - A white square indicates the pixel closest to your mouse pointer.
 
@@ -65,7 +136,7 @@
 
  - Hovering over an existing quad will show its name next to your mouse pointer.
 
-### ![](http://i.imgur.com/rWV1Pf6.png) Automatically create quads from opaque areas
+#### ![](http://i.imgur.com/rWV1Pf6.png) Automatically create quads from opaque areas
 
 This tool detects continuous opaque areas. Starting from the pixel under your
 mouse pointer, it searches for horizontally or vertically adjacent opaque pixels.
@@ -81,7 +152,7 @@ Pixels are considered opaque if they have an alpha value that is not 0.
    outlined dimensions. The newly created quad is selected and
    highlighted in the quad list.
 
-### ![](http://i.imgur.com/gJE7zv2.png) Automatically create quads by color
+#### ![](http://i.imgur.com/gJE7zv2.png) Automatically create quads by color
 
 This tool detects continuous areas of the same color in a given rectangle, and
 creates a quad for each of them. This is useful if your sprite sheet contains
