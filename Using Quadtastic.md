@@ -1,4 +1,6 @@
 
+## Quick start
+
  - Load an image either by dragging the image into the app's window, or via the
    menu: "Image" -> "Open Image..."
  - Define new quads by dragging rectangles on your spritesheet, using the "Create" tool
@@ -99,3 +101,26 @@ This tool works best if your color blobs are rectangular.
 Keep in mind that lossy image compression (e.g. `jpg`) can alter colors. If this
 tool detects different colors in areas you expected to have only a single color,
 try using a lossless image format like `png`.
+
+## Key bindings
+
+|                         | Windows | macOS | Linux |
+| ----------------------- |:-------:|:-----:|:-----:|
+  Delete selected quad(s) |  <kbd>backspace</kbd>  |  <kbd>backspace</kbd>  |  <kbd>backspace</kbd>
+  Rename selected quad    |  <kbd>F2</kbd>  |  <kbd>return</kbd>  |  <kbd>F2</kbd>
+  Group selected quads    |  <kbd>ctrl+g</kbd>  |  <kbd>cmd+g</kbd>  |  <kbd>ctrl+g</kbd>
+  Break up selected group |  <kbd>ctrl+shift+g</kbd>  |  <kbd>cmd+shift+g</kbd>  |  <kbd>ctrl+shift+g</kbd>
+  Undo                    |  <kbd>ctrl+z</kbd>  |  <kbd>cmd+z</kbd>  |  <kbd>ctrl+z</kbd>
+  Redo                    |  <kbd>ctrl+shift+z</kbd>  |  <kbd>cmd+shift+z</kbd>  |  <kbd>ctrl+shift+z</kbd>
+  Open                    |  <kbd>ctrl+o</kbd>  |  <kbd>cmd+o</kbd>  |  <kbd>ctrl+o</kbd>
+  Save                    |  <kbd>ctrl+s</kbd>  |  <kbd>cmd+s</kbd>  |  <kbd>ctrl+s</kbd>
+  Save as                 |  <kbd>ctrl+shift+s</kbd>  |  <kbd>cmd+shift+s</kbd>  |  <kbd>ctrl+shift+s</kbd>
+  New file                |  <kbd>ctrl+n</kbd>  |  <kbd>cmd+n</kbd>  |  <kbd>ctrl+n</kbd>
+  Quit                    |  <kbd>alt+F4</kbd>  |  <kbd>cmd+q</kbd>  |  <kbd>ctrl+q</kbd>
+
+ - When selecting quads in the editor, hold <kbd>shift</kbd> to add to the
+   existing collection instead of replacing the selection.
+ - When selecting quads in the quad list, hold <kbd>ctrl</kbd> to toggle
+   the selection of the quad or group under the mouse pointer.
+ - When selecting quads in the quad list, hold <kbd>shift</kbd> to create a
+   range of quads in the current group.
