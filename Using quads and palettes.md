@@ -71,7 +71,7 @@ quad in your quadfile:
 
   -- do this once in love.load
   local image = love.graphics.newImage("path/to/spritesheet")
-  local quads = libquadtastic.import_quads(require("path/to/quadfile"),
+  local quads = libquadtastic.create_quads(require("path/to/quadfile"),
                                            image:getWidth(), image:getHeight())
 
    -- do this whenever you want to draw the quads
@@ -87,9 +87,9 @@ You can just as easily use them with a spritebatch:
 
   -- do this once in love.load
   local image = love.graphics.newImage("path/to/spritesheet")
-  local quads = libquadtastic.import_quads(require("path/to/quadfile"),
+  local quads = libquadtastic.create_quads(require("path/to/quadfile"),
                                            image:getWidth(), image:getHeight())
-  local spritebatch = love.graphics.newSpritebatch(image, 1024)
+  local spritebatch = love.graphics.newSpriteBatch(image, 1024)
 
    -- do this whenever you want to draw the quads
   spritebatch:add(quads.head, 2, 0)
@@ -103,7 +103,7 @@ You can just as easily use them with a spritebatch:
 ### Using Palettes
 
 You can also use this tool to create color palettes. The command
-`import_palette` will take the pixel in the center of each defined quad, and
+`create_palette` will take the pixel in the center of each defined quad, and
 store its RGBA value.
 
 ```lua
@@ -112,7 +112,7 @@ store its RGBA value.
   local image = love.graphics.newImage("path/to/palettesheet")
   local all_quads = require("path-to-quadfiles")
   -- assuming that the group 'palette' contains your color palette
-  local palette = libquadtastic.import_palette(all_quads.palette, image)
+  local palette = libquadtastic.create_palette(all_quads.palette, image)
 
   -- then you can use the color like this:
   love.graphics.clear(palette.sky)
