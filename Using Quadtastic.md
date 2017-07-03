@@ -186,6 +186,7 @@ try using a lossless image format like `png`.
   Open                    |  <kbd>ctrl+o</kbd>  |  <kbd>cmd+o</kbd>  |  <kbd>ctrl+o</kbd>
   Save                    |  <kbd>ctrl+s</kbd>  |  <kbd>cmd+s</kbd>  |  <kbd>ctrl+s</kbd>
   Save as                 |  <kbd>ctrl+shift+s</kbd>  |  <kbd>cmd+shift+s</kbd>  |  <kbd>ctrl+shift+s</kbd>
+  Export                  |  <kbd>ctrl+e</kbd>  |  <kbd>cmd+e</kbd>  |  <kbd>ctrl+e</kbd>
   New file                |  <kbd>ctrl+n</kbd>  |  <kbd>cmd+n</kbd>  |  <kbd>ctrl+n</kbd>
   Quit                    |  <kbd>alt+F4</kbd>  |  <kbd>cmd+q</kbd>  |  <kbd>ctrl+q</kbd>
 
