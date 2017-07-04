@@ -68,7 +68,7 @@ A valid exporter module must return a table that contains the following fields:
 
  - a string `name` that contains the name of the exporter,
  - a string 'ext' that contains the default file extension of the exported file, and
- - a function `export(write, project)` that exports the quad definitions.
+ - a function `export(write, project, info)` that exports the quad definitions.
 
 There are also some optional fields you might find useful:
 
@@ -86,7 +86,7 @@ local exporter = {
 
   ext = "txt",
 
-  export = function(write, project)
+  export = function(write, project, info)
     write("This does not actually export anything. What a disappointment!")
   end,
 
@@ -134,13 +134,16 @@ specify one.
 
 This is the function that exports the quad definitions in the way you want.
 
-The function must have the signature `export(write, project)`. Here, `write`
-is a function that accepts varargs that can be converted to string and appends
-them to the output file. You can treat it like the `print(...)` function in the
-standard library, with the exception that this function does not append line
-breaks automatically. `project` is the table that contains the quads you
+The function must have the signature `export(write, project, info)`. Here,
+`write` is a function that accepts varargs that can be converted to string and
+appends them to the output file. You can treat it like the `print(...)` function
+in the standard library, with the exception that this function does not append
+line breaks automatically. `project` is the table that contains the quads you
 defined, as well as  the metatable under the '_META' key. You can ignore the
-metatable if you don't need it.
+metatable if you don't need it. Finally, `info` is a table that contains
+additional information that might be useful for the exporter. Currently it only
+contains `filepath` -- the full path and filename of the file that the exported
+quad definitions will be written to. It might be expanded in the future.
 
 #### The `can_export` function
 
