@@ -32,53 +32,8 @@
     ```
    As you expand your spritesheet, you can re-open this quadfile in Quadtastic
    to add or modify quads
- - For non-LOVE projects, there are currently two other export options, but you
+ - For non-LOVE projects, you can use one of the [existing exporters](https://github.com/25A0/Quadtastic/blob/master/Exporter/README.md) (e.g. JSON, XML), or you
    can also [define your own exporter](https://github.com/25A0/Quadtastic/wiki/Exporters).
-    - The **JSON** exporter produces output that looks something like this:
-      ```json
-      {
-        "liquid": {"x":0, "y": 32, "w": 3, "h": 3},
-        "lid": {"x":16, "y": 7, "w": 16, "h": 15},
-        "base": {"x":16, "y": 27, "w": 16, "h": 8},
-        "stand": {"x":32, "y": 32, "w": 16, "h": 16},
-        "_META": {
-          "image_path": "\/Users\/moritz\/Projects\/Quadtastic\/example\/res\/sheet.png",
-          "version": "v0.5.3-49-g733f66f"
-        },
-        "bubbles": [
-          {"x":2, "y": 18, "w": 5, "h": 5},
-          {"x":1, "y": 25, "w": 3, "h": 4},
-          {"x":10, "y": 18, "w": 5, "h": 3},
-          {"x":7, "y": 24, "w": 7, "h": 6},
-          {"x":3, "y": 8, "w": 5, "h": 4},
-          {"x":10, "y": 11, "w": 4, "h": 3},
-          {"x":7, "y": 3, "w": 6, "h": 4}
-        ]
-      }
-      ```
-   - The **XML** exporter produces output that looks something like this:
-      ```xml
-      <?xml encoding='UTF-8'?>
-      <quad_definitions>
-        <quad key="liquid", x="0", y="32", w="3", h="3" />
-        <quad key="lid", x="16", y="7", w="16", h="15" />
-        <quad key="base", x="16", y="27", w="16", h="8" />
-        <quad key="stand", x="32", y="32", w="16", h="16" />
-        <group key="_META">
-          <string key="image_path">/Users/moritz/Projects/Quadtastic/example/res/sheet.png</string>
-          <string key="version">v0.5.3-49-g733f66f</string>
-        </group>
-        <group key="bubbles">
-          <quad key="1", x="2", y="18", w="5", h="5" />
-          <quad key="2", x="1", y="25", w="3", h="4" />
-          <quad key="3", x="10", y="18", w="5", h="3" />
-          <quad key="4", x="7", y="24", w="7", h="6" />
-          <quad key="5", x="3", y="8", w="5", h="4" />
-          <quad key="6", x="10", y="11", w="4", h="3" />
-          <quad key="7", x="7", y="3", w="6", h="4" />
-        </group>
-      </quad_definitions>
-      ```
  - Enable ![Turbo-Workflow](http://imgur.com/uYNOhGl.gif) to reload the
    spritesheet whenever it changes on disk, and to save and re-export the quads
    whenever you change them
