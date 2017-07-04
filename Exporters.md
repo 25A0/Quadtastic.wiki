@@ -145,6 +145,60 @@ additional information that might be useful for the exporter. Currently it only
 contains `filepath` -- the full path and filename of the file that the exported
 quad definitions will be written to. It might be expanded in the future.
 
+##### Deterministic table iterator
+
+Lua's `pair` function is non-deterministic, meaning that each time you use it,
+it might iterate over the items in the table in a different order. This is fine
+in most cases, but this non-determinism can lead to large diffs when the
+exported files are under version control.
+
+You can use a deterministic iterator that iterates over the items of a table in
+a predictable order to fix this problem. If you don't want to write your own,
+you can use `det_pairs` that is available in Quadtastic's `common` module.
+That could look like this:
+
+```lua
+local common = require("Quadtastic.common")
+
+local exporter = {}
+
+-- other functions omitted
+
+function exporter.export(write, project, info)
+  -- This will always iterate over the elements of project in the same order.
+  for k, v in common.det_pairs(project) do
+    -- ...
+  end
+end
+
+return exporter
+```
+
+Note that you can get unexpected results when you mix using `det_pairs` and the
+regular `next` function. If you do need the functionality of `next`, you can use
+the deterministic variant like so:
+
+```lua
+local det_next = common.det_pairs(tab)
+
+if det_next(tab) then
+  -- tab is not empty
+end
+
+-- No need to call common.det_pairs again if you already have the det_next
+-- function for this particular table.
+for k, v in det_next, tab do
+  -- you can use det_next just like you would use next.
+  if det_next(tab, k) then
+    -- k was not the last index of the table when iterated
+  end
+end
+```
+
+**Caveat**: Because of the underlying magic™, the function `det_next` that is
+returned by `det_pairs(tab)` only works for the table `tab`, and not for any
+other table.
+
 #### The `can_export` function
 
 Not all export formats are as flexible as Lua tables. For example, JSON cannot
