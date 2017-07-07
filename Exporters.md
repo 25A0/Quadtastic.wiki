@@ -173,13 +173,16 @@ can be exported.
 ### Testing
 
 You should test your exporter (duh!), especially if you plan to share it with
-others. When you run TODO, a few projects will be thrown at your
-exporter to make sure that it does not crash when it encounters things like
-empty projects, non-ASCII characters, tables with both numeric and string
-keys and so on. When your exporter does not support certain projects by
+others. Quadtastic comes with a tool that you can use to test your exporter with
+some example projects to make sure that it does not crash when it encounters
+things like empty projects, non-ASCII characters, tables with both numeric and
+string keys and so on. When your exporter does not support certain projects by
 design, you can check for those projects in `can_export`, and provide an
-appropriate error message that helps the user understand why your exporter
-does not support that.
+appropriate error message that helps the user understand why your exporter does
+not support that.
+
+The file [`test_exporters/README.md`](https://github.com/25A0/Quadtastic/blob/master/test_exporters/README.md)
+explains how you can use the testing tool.
 
 You can use the table `test_cases` to provide additional test cases. Each table
 entry should be a table. The first element of that table is the project to
