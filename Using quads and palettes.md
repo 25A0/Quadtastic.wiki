@@ -3,7 +3,7 @@ If you don't feel like reading a lot, you can also just tinker around with the
 
 The page [**Using Quadtastic**](https://github.com/25A0/Quadtastic/wiki/Using-Quadtastic)
 covers how to create quads in Quadtastic and save them as a `.lua` file.
-This page covers how you use the defined files in your LOVE project.
+This page covers how you use the defined files in your LÖVE project.
 
 ### Accessing quads from LÖVE
 
@@ -18,8 +18,8 @@ Let's say that you have a quadfile in `res/quads.lua` that looks like this:
   }
 ```
 
-You will first need to load the content of this file. Since the quadfile is a
-valid Lua program, you can use `require` for that:
+You will first need to load the content of this file. Since the quadfile is
+valid Lua code, you can use `require` for that:
 
 ```lua
   -- assuming that your quads are saved in "res/quads.lua"
@@ -60,9 +60,9 @@ Either way, this loads the raw quad definitions:
 #### A note on security
 
 With all of these methods, the content of the quadfile will be **executed**.
-Make sure that you only load quadfiles from trustworthy sources, or inspect them
-before loading them. If you create all quadfiles yourself, this should not be a
-problem.
+Make sure that you only load quadfiles from trustworthy sources, or inspect
+them before loading them. If you create all quadfiles yourself, then you don't
+need to worry about this.
 
 ### `libquadtastic`
 
