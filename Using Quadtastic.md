@@ -187,6 +187,21 @@ Keep in mind that lossy image compression (e.g. `jpg`) can alter colors. If this
 tool detects different colors in areas you expected to have only a single color,
 try using a lossless image format like `png`.
 
+## Grid
+
+Quadtastic draws a grid behind your sprite sheet. By default, each cell in this
+grid is 8 pixels wide and 8 pixels high. This grid does not only work as a
+visual guide; you can also snap quads to the grid.
+
+ - Press and hold <kbd>alt</kbd> to snap things to the grid. New quads created
+   in this mode will always occupy entire grid cells.
+ - With "Edit" -> "Grid" -> "Always snap to grid", you can control whether new
+   quads should always snap to the grid. While this is enabled, holding
+   <kbd>alt</kbd> will temporarily disable snapping to the grid.
+ - To change the grid size, go to "Edit" -> "Grid" -> "Grid size". Use one of
+   the presets, or use a custom size. Quadtastic remembers your ten most
+   recently used grid sizes.
+
 ## Key bindings
 
 |                         | Windows | macOS | Linux |
@@ -210,3 +225,4 @@ try using a lossless image format like `png`.
    the selection of the quad or group under the mouse pointer.
  - When selecting quads in the quad list, hold <kbd>shift</kbd> to create a
    range of quads in the current group.
+ - Press and hold <kbd>alt</kbd> to temporarily toggle snapping to grid
