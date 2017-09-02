@@ -193,8 +193,15 @@ Quadtastic draws a grid behind your sprite sheet. By default, each cell in this
 grid is 8 pixels wide and 8 pixels high. This grid does not only work as a
 visual guide; you can also snap quads to the grid.
 
- - Press and hold <kbd>alt</kbd> to snap things to the grid. New quads created
-   in this mode will always occupy entire grid cells.
+ - Press and hold <kbd>alt</kbd> to snap things to the grid. In this mode,
+   creating and changing quads works differently:
+    - New quads created in this mode will always occupy entire grid cells.
+      Their position will be a grid point, and their size will be a multiple
+      of the grid size.
+    - When moving quads with the select tool, their position will be set to
+      the closest grid point.
+    - When resizing quads with the select tool, their size will be set to
+      the closest multiple of the grid size.
  - With "Edit" -> "Grid" -> "Always snap to grid", you can control whether new
    quads should always snap to the grid. While this is enabled, holding
    <kbd>alt</kbd> will temporarily disable snapping to the grid.
