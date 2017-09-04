@@ -1,7 +1,4 @@
-Welcome to the Quadtastic wiki!
+The Quadtastic wiki was moved into the main repository.
+See [this issue](https://www.github.com/25a0/Quadtastic/issues/26) if you want to know why.
 
- - Learn about how to **[[use Quadtastic|Using-Quadtastic]]**
- - Learn about how to **[[use quads and palettes in your LOVE project|Using-quads-and-palettes]]**
- - Learn about [**existing exporters**](https://github.com/25A0/Quadtastic/blob/master/Exporters/README.md)
- - Learn how to **[[write your own exporter|Exporters]]**
- - Check out the [example project](https://github.com/25a0/Quadtastic/tree/master/example/)
+[![link to the new wiki](http://i.imgur.com/OCYj3o7.png)](https://www.github.com/25a0/Quadtastic/blob/master/wiki/README.md)
